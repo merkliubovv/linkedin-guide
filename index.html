@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn как инструмент карьерного роста: полный гайд</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1B2A4A;
+            --navy-light: #2a3f6b;
+            --accent: #0077B5;
+            --accent-light: #00a0dc;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --text-dark: #2d3748;
+            --text-medium: #4a5568;
+            --text-light: #718096;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --warning: #e67e22;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+            --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-size: 17px;
+            overflow-x: hidden;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            z-index: 10000;
+            transition: width 0.1s linear;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            padding: 0.8rem 2rem;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(27, 42, 74, 0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            padding: 0.5rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo i {
+            color: var(--accent-light);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600') center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(27,42,74,0.92) 0%, rgba(0,119,181,0.75) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 850px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--accent-light), #5bc0f8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.85);
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(0,119,181,0.4);
+        }
+
+        .hero-cta:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0,119,181,0.5);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: rgba(255,255,255,0.6);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-12px); }
+            60% { transform: translateX(-50%) translateY(-6px); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 2rem;
+        }
+
+        .section-alt {
+            background: var(--light-gray);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header .label {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            color: var(--navy);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-medium);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            color: var(--navy);
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-medium);
+        }
+
+        strong {
+            color: var(--text-dark);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Author Card */
+        .author-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+        }
+
+        .author-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--navy));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .author-photo::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            background: var(--light-gray);
+        }
+
+        .author-photo i {
+            position: relative;
+            z-index: 1;
+            font-size: 3.5rem;
+            color: var(--navy);
+        }
+
+        .author-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .author-info .role {
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .author-info p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Callout / Tip Box */
+        .callout {
+            background: var(--white);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem 1.8rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .callout.tip {
+            border-left-color: var(--success);
+            background: #f0fff4;
+        }
+
+        .callout.warning {
+            border-left-color: var(--warning);
+            background: #fffaf0;
+        }
+
+        .callout.important {
+            border-left-color: #e53e3e;
+            background: #fff5f5;
+        }
+
+        .callout p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .callout p:not(:last-child) {
+            margin-bottom: 0.8rem;
+        }
+
+        .callout-icon {
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Blockquote */
+        blockquote {
+            position: relative;
+            background: linear-gradient(135deg, #f0f7ff, #e8f4fd);
+            border-left: 4px solid var(--accent);
+            padding: 1.8rem 2rem;
+            border-radius: 0 16px 16px 0;
+            margin: 2rem 0;
+            font-style: italic;
+        }
+
+        blockquote::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: -0.2rem;
+            left: 0.8rem;
+        }
+
+        blockquote p {
+            position: relative;
+            z-index: 1;
+            color: var(--text-dark);
+            margin-bottom: 0;
+        }
+
+        /* Lists */
+        ul, ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+            color: var(--text-medium);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon i {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .card h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Photo Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .photo-grid-item {
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .photo-grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .photo-grid-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .photo-grid-item .check-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Section Image */
+        .section-image {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Message Template */
+        .message-template {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .message-template::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 16px 16px 0 0;
+        }
+
+        .message-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--light-gray);
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .message-template .msg-body {
+            font-style: italic;
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Example boxes */
+        .example-box {
+            background: linear-gradient(135deg, #f8fbff, #f0f7ff);
+            border: 1px solid #d6e4f0;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .example-box .example-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .example-box p, .example-box em {
+            font-size: 0.95rem;
+        }
+
+        /* Headline examples */
+        .headline-examples {
+            display: grid;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .headline-example {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 0.9rem 1.2rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: border-color 0.3s;
+        }
+
+        .headline-example:hover {
+            border-color: var(--accent);
+        }
+
+        .headline-example i {
+            color: var(--accent);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        /* Table */
+        .styled-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin: 1.5rem 0;
+        }
+
+        .styled-table thead th {
+            background: var(--navy);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: left;
+            letter-spacing: 0.03em;
+        }
+
+        .styled-table tbody td {
+            padding: 0.9rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+            color: var(--text-medium);
+        }
+
+        .styled-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .styled-table tbody tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .styled-table tbody tr:hover {
+            background: #edf2f7;
+        }
+
+        /* Steps */
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--navy));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 0.3rem;
+        }
+
+        .step-content h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+        }
+
+        /* Connection Levels */
+        .connection-levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .connection-level {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border-top: 3px solid var(--accent);
+        }
+
+        .connection-level .degree {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .connection-level h5 {
+            font-size: 0.9rem;
+            color: var(--navy);
+            margin-bottom: 0.4rem;
+        }
+
+        .connection-level p {
+            font-size: 0.82rem;
+            margin: 0;
+        }
+
+        /* Divider */
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 3px;
+            margin: 2rem 0;
+        }
+
+        .divider.center {
+            margin: 2rem auto;
+        }
+
+        /* Skills tags */
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 0.8rem 0 1.5rem;
+        }
+
+        .skill-tag {
+            background: #edf2f7;
+            color: var(--text-dark);
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .skill-role {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            margin-top: 0.8rem;
+        }
+
+        /* Footer / Conclusion */
+        .conclusion-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .conclusion-section h2 {
+            color: white;
+        }
+
+        .conclusion-section p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .conclusion-section a {
+            color: var(--accent-light);
+        }
+
+        .conclusion-section .author-sign {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            color: white;
+        }
+
+        .tg-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #0088cc;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,136,204,0.3);
+            margin-top: 1rem;
+        }
+
+        .tg-button:hover {
+            background: #006da3;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        footer {
+            background: #0f1a30;
+            padding: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Numbered list - nice */
+        .nice-ol {
+            list-style: none;
+            padding: 0;
+            counter-reset: item;
+        }
+
+        .nice-ol li {
+            counter-increment: item;
+            padding-left: 2.5rem;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .nice-ol li::before {
+            content: counter(item) '.';
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(27,42,74,0.98);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 0.8rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .author-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .connection-levels {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 3rem 1.2rem;
+            }
+
+            .step {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .section-image img {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.8rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="#hero" class="nav-logo"><i class="fab fa-linkedin"></i> LinkedIn Guide</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#intro">Вступление</a></li>
+            <li><a href="#what-is">Что такое LinkedIn</a></li>
+            <li><a href="#recruiters">Рекрутеры</a></li>
+            <li><a href="#profile">Профиль</a></li>
+            <li><a href="#networking">Нетворкинг</a></li>
+            <li><a href="#tools">Инструменты</a></li>
+            <li><a href="#conclusion">Итоги</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-content fade-in">
+        <div class="hero-badge"><i class="fas fa-globe-americas"></i> &nbsp;Карьерный гайд</div>
+        <h1>LinkedIn как инструмент карьерного роста: <span>полный гайд</span></h1>
+        <p>Полное практическое руководство: от оформления профиля до выхода на нужные компании напрямую</p>
+        <a href="#intro" class="hero-cta"><i class="fas fa-arrow-down"></i> Начать изучение</a>
+    </div>
+    <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- Intro Section -->
+<section class="section" id="intro">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="label">Вступление</span>
+            <h2>О чём этот гайд и для кого</h2>
+        </div>
+
+        <div class="author-card fade-in">
+            <div class="author-photo">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="author-info">
+                <h3>Любовь Меркулова</h3>
+                <span class="role"><i class="fas fa-briefcase"></i> IT-рекрутер и карьерный консультант</span>
+                <p>Больше 15 лет в подборе IT-специалистов — от стартапов до крупных продуктовых компаний. Провела тысячи собеседований и точно знаю, что отличает профиль, который привлекает внимание, от того, который пролистывают. Вместе с Tim Zinin мы ведём карьерный клуб <strong>СБОРКА</strong>, где помогаем специалистам системно выстраивать карьеру, используя современные инструменты: от AI-ассистентов до автоматизации поиска.</p>
+            </div>
+        </div>
+
+
+        <div class="fade-in">
+            <p>Этот гайд — концентрат практического опыта: как рекрутеры отбирают кандидатов, как оформить профиль, чтобы он работал на тебя, и как выходить на нужных людей напрямую. Отдельно поговорим о том, как использовать <strong>продвинутые инструменты</strong> — Claude AI, LinkedIn Helper и другие — чтобы работать с платформой быстрее и умнее, чем 95% кандидатов.</p>
+            <p><strong>Цель:</strong> чтобы предложения приходили сами, а когда ты ищешь — ты точно знал, как действовать.</p>
+        </div>
+    </div>
+</section>
+
+<!-- What is LinkedIn -->
+<section class="section section-alt" id="what-is">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="label">Основы</span>
+            <h2>Что такое LinkedIn и зачем он нужен</h2>
+        </div>
+
+        <blockquote class="fade-in">
+            <p><strong>LinkedIn</strong> — это глобальная профессиональная платформа, которая объединяет специалистов, работодателей и рекрутеров со всего мира.</p>
+        </blockquote>
+
+        <div class="fade-in">
+            <p>Твой профиль на LinkedIn — это, по сути, <strong>онлайн-версия твоего резюме</strong>, только более живая и функциональная. Здесь можно отразить весь свой путь: опыт работы, компетенции, образование, собрать отзывы от коллег и руководителей. Это не просто список мест работы — это возможность показать свою экспертизу в деле.</p>
+            <p>Но LinkedIn — это больше, чем профиль. Это полноценная контент-площадка: ты можешь писать посты, комментировать публикации лидеров мнений, участвовать в профессиональных сообществах. Такая активность повышает твою видимость и помогает выстраивать репутацию эксперта.</p>
+            <p>Со стороны найма ситуация такая: <strong>сотни тысяч компаний по всему миру</strong> работают с LinkedIn Recruiter — инструментом для поиска кандидатов. Если тебя нет на платформе, для рынка труда тебя фактически не существует.</p>
+            <p>Ты также можешь сам искать вакансии по стране, отрасли и уровню позиции, напрямую писать нанимающим менеджерам и наращивать профессиональную сеть.</p>
+        </div>
+
+        <h3 class="fade-in" style="margin-top: 2.5rem;"><i class="fas fa-check-circle" style="color: var(--accent); margin-right: 0.5rem;"></i>LinkedIn позволяет:</h3>
+
+        <div class="cards-grid fade-in">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-eye"></i></div>
+                <h4>Быть видимым</h4>
+                <p>Для работодателей из любой точки мира</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-award"></i></div>
+                <h4>Строить бренд</h4>
+                <p>Формировать и продвигать свой профессиональный бренд</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-search"></i></div>
+                <h4>Искать вакансии</h4>
+                <p>Целенаправленно находить и откликаться на позиции</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-users"></i></div>
+                <h4>Нетворкинг</h4>
+                <p>Выстраивать полезные деловые связи</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-handshake"></i></div>
+                <h4>Привлекать клиентов</h4>
+                <p>Для фрилансеров и консультантов</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-pen-fancy"></i></div>
+                <h4>Транслировать экспертизу</h4>
+                <p>Через контент и публикации</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h4>Следить за трендами</h4>
+                <p>Быть в курсе новостей в своей нише</p>
+            </div>
+        </div>
+
+        <div class="callout fade-in">
+            <p><i class="fas fa-bullseye callout-icon" style="color: var(--accent);"></i> Правильно оформленный профиль — это не бонус, а <strong>необходимость для развития карьеры</strong>. Дальше я подробно расскажу, как его заполнить, как работать с вакансиями и как использовать нетворкинг.</p>
+        </div>
+    </div>
+</section>
+
+<!-- How Recruiters Search -->
+<section class="section" id="recruiters">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="label"><i class="fas fa-user-secret"></i> Взгляд изнутри</span>
+            <h2>Как рекрутеры находят кандидатов</h2>
+            <p>Понимая, как именно рекрутеры ищут людей, ты сможешь выстроить свой профиль так, чтобы попадать в их поле зрения</p>
+        </div>
+
+        <div class="fade-in">
+            <p>Многие специалисты регулярно получают сообщения от рекрутеров из различных компаний. Даже если ты сейчас не ищешь работу — такие предложения дают понимание своей рыночной стоимости и могут привести к действительно интересному офферу.</p>
+            <p>Я, например, постоянно получаю подобные сообщения от разных компаний — и это результат правильно настроенного профиля.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Keywords -->
+        <h3 class="fade-in"><i class="fas fa-key" style="color: var(--accent); margin-right: 0.5rem;"></i> Поиск по ключевым словам</h3>
+
+        <div class="fade-in">
+            <p>Первый и главный инструмент рекрутера — <strong>поиск по ключевым словам</strong>. Рекрутер вводит термины, связанные с нужной позицией, и платформа выдаёт релевантных кандидатов.</p>
+            <p><strong>Ключевые слова</strong> — это термины, которые описывают твои профессиональные компетенции: технические навыки, инструменты, методологии, области экспертизы.</p>
+            <p>Допустим, ты работаешь в маркетинге. Тогда релевантными ключевыми словами будут: <em>digital strategy, content marketing, analytics, campaign management, SEO, paid media, conversion optimization</em> и т.д.</p>
+        </div>
+
+        <div class="callout tip fade-in">
+            <p><i class="fas fa-lightbulb callout-icon" style="color: var(--success);"></i> <strong>Как подобрать правильные ключевые слова:</strong> Найди 5-10 вакансий на позиции, которые тебе интересны. Выпиши повторяющиеся требования и формулировки — это и есть твои ключевые слова.</p>
+            <p>Не забывай также про термины, связанные с образованием, сертификациями и отраслевой спецификой.</p>
+        </div>
+
+        <div class="callout warning fade-in">
+            <p><i class="fas fa-exclamation-triangle callout-icon" style="color: var(--warning);"></i> Если в твоём профиле нет нужных ключевых слов — система просто не покажет тебя рекрутеру. Ты можешь быть идеальным кандидатом, но алгоритм об этом не узнает.</p>
+        </div>
+
+        <div class="fade-in">
+            <p>Обязательно проверь, что ключевые слова присутствуют в трёх ключевых секциях: <strong>Headline</strong> (заголовок), <strong>About</strong> (о себе), <strong>Experience</strong> (опыт работы).</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Filters -->
+        <h3 class="fade-in"><i class="fas fa-filter" style="color: var(--accent); margin-right: 0.5rem;"></i> Какие фильтры используют рекрутеры</h3>
+
+        <div class="fade-in">
+            <p>Помимо ключевых слов, рекрутеры фильтруют кандидатов по десяткам параметров:</p>
+        </div>
+
+        <div class="cards-grid fade-in" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem;">
+            <div style="background: var(--white); padding: 0.8rem 1rem; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--text-dark); box-shadow: var(--shadow-sm);"><i class="fas fa-language" style="color: var(--accent); margin-right: 0.3rem;"></i> Языки</div>
+            <div style="background: var(--white); padding: 0.8rem 1rem; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--text-dark); box-shadow: var(--shadow-sm);"><i class="fas fa-map-marker-alt" style="color: var(--accent); margin-right: 0.3rem;"></i> Локация</div>
+            <div style="background: var(--white); padding: 0.8rem 1rem; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--text-dark); box-shadow: var(--shadow-sm);"><i class="fas fa-level-up-alt" style="color: var(--accent); margin-right: 0.3rem;"></i> Уровень позиции</div>
+            <div style="background: var(--white); padding: 0.8rem 1rem; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--text-dark); box-shadow: var(--shadow-sm);"><i class="fas fa-building" style="color: var(--accent); margin-right: 0.3rem;"></i> Компании</div>
+            <div style="background: var(--white); padding: 0.8rem 1rem; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--text-dark); box-shadow: var(--shadow-sm);"><i class="fas fa-industry" style="color: var(--accent); margin-right: 0.3rem;"></i> Индустрия</div>
+            <div style="background: var(--white); padding: 0.8rem 1rem; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--text-dark); box-shadow: var(--shadow-sm);"><i class="fas fa-clock" style="color: var(--accent); margin-right: 0.3rem;"></i> Годы опыта</div>
+            <div style="background: var(--white); padding: 0.8rem 1rem; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--text-dark); box-shadow: var(--shadow-sm);"><i class="fas fa-graduation-cap" style="color: var(--accent); margin-right: 0.3rem;"></i> Образование</div>
+            <div style="background: var(--white); padding: 0.8rem 1rem; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--text-dark); box-shadow: var(--shadow-sm);"><i class="fas fa-signal" style="color: var(--accent); margin-right: 0.3rem;"></i> Активность</div>
+        </div>
+
+        <div class="fade-in">
+            <p>Детальное описание всех фильтров можно найти в <a href="https://business.linkedin.com/content/dam/me/business/en-us/talent-solutions/learning-center/tip-sheets/en-us/HowSearchFiltersWork.pdf" target="_blank">официальном руководстве LinkedIn <i class="fas fa-external-link-alt" style="font-size: 0.75rem;"></i></a>.</p>
+        </div>
+
+        <div class="callout fade-in">
+            <p><i class="fas fa-bullseye callout-icon" style="color: var(--accent);"></i> Именно поэтому важно тщательно заполнить каждый раздел профиля — рекрутер должен иметь возможность найти тебя по любому релевантному параметру.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- After filtering -->
+        <h3 class="fade-in"><i class="fas fa-envelope-open-text" style="color: var(--accent); margin-right: 0.5rem;"></i> Что происходит после фильтрации</h3>
+
+        <div class="fade-in">
+            <p>Рекрутер просматривает список отфильтрованных кандидатов, изучает их профили и отправляет InMail — личное сообщение с предложением.</p>
+        </div>
+
+        <div class="callout tip fade-in">
+            <p><i class="fas fa-lightbulb callout-icon" style="color: var(--success);"></i> <strong>Важный совет:</strong> всегда отвечай рекрутерам, даже если позиция тебе неинтересна.</p>
+            <p>LinkedIn отслеживает статистику ответов. Алгоритмы платформы повышают в выдаче тех, кто активно идёт на контакт. Нет ответа — твой рейтинг падает.</p>
+        </div>
+
+        <div class="fade-in">
+            <p>Если предложение не подходит, достаточно отправить вежливый ответ. Вот несколько вариантов:</p>
+        </div>
+
+        <div class="message-template fade-in">
+            <div class="message-label"><i class="fas fa-envelope"></i> Вариант 1</div>
+            <div class="msg-body">Thank you for reaching out. I appreciate you considering me for this role. At the moment, I'm not looking to make a move, but I'd be happy to stay connected for future opportunities. Best regards, [Your name]</div>
+        </div>
+
+        <div class="message-template fade-in">
+            <div class="message-label"><i class="fas fa-envelope"></i> Вариант 2</div>
+            <div class="msg-body">Thanks for getting in touch! While this particular role isn't quite the right fit for me right now, I'm always open to hearing about opportunities in [your area]. Feel free to keep me in mind. Kind regards, [Your name]</div>
+        </div>
+
+        <div class="message-template fade-in">
+            <div class="message-label"><i class="fas fa-envelope"></i> Вариант 3</div>
+            <div class="msg-body">I appreciate you thinking of me for this position. After reviewing the details, I don't think it aligns with my current career goals. That said, I'd love to keep in touch — my interests are primarily in [your field/focus]. Best, [Your name]</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Expand Network -->
+        <h3 class="fade-in"><i class="fas fa-project-diagram" style="color: var(--accent); margin-right: 0.5rem;"></i> Расширяй сеть контактов</h3>
+
+        <div class="callout tip fade-in">
+            <p><i class="fas fa-lightbulb callout-icon" style="color: var(--success);"></i> Чем больше у тебя связей — тем выше ты появляешься в результатах поиска рекрутера. Добавляй коллег, специалистов из своей сферы, рекрутеров и HR-менеджеров.</p>
+        </div>
+
+        <p class="fade-in"><strong>На LinkedIn существуют уровни связей:</strong></p>
+
+        <div class="connection-levels fade-in">
+            <div class="connection-level">
+                <div class="degree">1<sup>st</sup></div>
+                <h5>1-я степень</h5>
+                <p>Вы в сети друг у друга. Можете переписываться и видеть полную информацию.</p>
+            </div>
+            <div class="connection-level">
+                <div class="degree">2<sup>nd</sup></div>
+                <h5>2-я степень</h5>
+                <p>У вас есть общие контакты. Можно отправить запрос на добавление.</p>
+            </div>
+            <div class="connection-level">
+                <div class="degree">3<sup>rd</sup></div>
+                <h5>3-я степень</h5>
+                <p>Более отдалённые связи в профессиональной сети.</p>
+            </div>
+        </div>
+
+        <div class="fade-in">
+            <p>Не бойся добавлять незнакомых людей из своей индустрии. Твоя задача — наращивать сеть. Чем больше у тебя контактов, тем выше вероятность, что у тебя и у рекрутера будут общие connections. А это напрямую влияет на твою позицию в поисковой выдаче.</p>
+            <p>Кстати, именно через свою сеть контактов можно выйти на работу мечты — но об этом чуть позже.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- What else affects ranking -->
+        <h3 class="fade-in"><i class="fas fa-chart-bar" style="color: var(--accent); margin-right: 0.5rem;"></i> Что ещё влияет на позицию в поиске</h3>
+
+        <div class="fade-in">
+            <h4><i class="fas fa-star" style="color: gold; margin-right: 0.4rem;"></i> Полнота профиля (All-Star статус)</h4>
+            <p>На LinkedIn есть понятие All-Star профиля — это профиль, заполненный на максимальном уровне. Для этого нужно заполнить все основные разделы и иметь не менее 50 контактов.</p>
+            <p>Алгоритм LinkedIn учитывает полноту профиля при ранжировании результатов поиска. Чем качественнее и полнее твой профиль — тем чаще его будут видеть рекрутеры.</p>
+
+            <h4 style="margin-top: 1.5rem;"><i class="fas fa-pen-to-square" style="color: var(--accent); margin-right: 0.4rem;"></i> Контент-активность</h4>
+            <p>Публикации, комментарии, реакции — всё это повышает видимость твоего профиля. Регулярная активность сигнализирует алгоритму, что ты — живой, вовлечённый пользователь, и поднимает тебя в выдаче.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Profile Setup -->
+<section class="section section-alt" id="profile">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="label"><i class="fas fa-user-edit"></i> Практика</span>
+            <h2>Как оформить профиль в LinkedIn</h2>
+            <p>Если у тебя ещё нет аккаунта — регистрация стандартная, ничего сложного</p>
+        </div>
+
+        <!-- Preliminary Settings -->
+        <h3 class="fade-in"><i class="fas fa-cog" style="color: var(--accent); margin-right: 0.5rem;"></i> Предварительные настройки</h3>
+
+        <div class="callout tip fade-in">
+            <p><i class="fas fa-lightbulb callout-icon" style="color: var(--success);"></i> <strong>Если ты сейчас в России:</strong> Используй VPN для доступа к сайту. Альтернатива: в Google Chrome установи специальное расширение для LinkedIn — оно настраивается один раз при установке.</p>
+        </div>
+
+        <div class="fade-in">
+            <ol class="nice-ol">
+                <li><strong>Отключи уведомления об изменениях профиля.</strong> Каждое твоё изменение по умолчанию видно всей сети контактов. Отключи это на время редактирования, а когда закончишь — включи обратно. <a href="https://www.linkedin.com/help/linkedin/answer/a529062" target="_blank">Инструкция здесь <i class="fas fa-external-link-alt" style="font-size: 0.7rem;"></i></a></li>
+                <li><strong>Переключи язык профиля на английский.</strong> <a href="https://www.linkedin.com/help/linkedin/answer/a521833/select-language-setting?lang=en" target="_blank">Как это сделать <i class="fas fa-external-link-alt" style="font-size: 0.7rem;"></i></a></li>
+                <li><strong>Настрой URL профиля.</strong> LinkedIn автоматически генерирует адрес с набором цифр. Замени его на читаемый формат — например, имя и фамилию латиницей. <a href="https://www.linkedin.com/help/linkedin/answer/a542685" target="_blank">Инструкция <i class="fas fa-external-link-alt" style="font-size: 0.7rem;"></i></a></li>
+            </ol>
+        </div>
+
+        <div class="callout fade-in">
+            <p><i class="fas fa-lightbulb callout-icon" style="color: var(--accent);"></i> Если у тебя уже есть заполненный профиль — всё равно пройдись по каждому разделу ниже. По моему опыту, большинство людей заполняют профиль с ошибками, которые мешают им быть найденными.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Profile Photo -->
+        <h3 class="fade-in"><i class="fas fa-camera" style="color: var(--accent); margin-right: 0.5rem;"></i> Фото профиля</h3>
+
+        <div class="fade-in">
+            <p>В отличие от обычного резюме, где фото опционально, на LinkedIn оно <strong>обязательно</strong>. Профили с фотографией значительно чаще добавляют в сеть.</p>
+        </div>
+
+        <p class="fade-in"><strong>Требования к фото:</strong></p>
+        <ul class="feature-list fade-in">
+            <li>Профессиональное фото на нейтральном фоне</li>
+            <li>Лицо крупным планом</li>
+            <li>Хорошее освещение</li>
+            <li>Не обязательно студийный снимок — подойдёт качественное фото на телефон у светлой стены</li>
+        </ul>
+
+        <p class="fade-in"><strong>Примеры хороших профессиональных фото:</strong></p>
+
+        <div class="photo-grid fade-in">
+            <div class="photo-grid-item">
+                <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400" alt="Professional photo example 1" loading="lazy">
+                <div class="check-badge"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="photo-grid-item">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400" alt="Professional photo example 2" loading="lazy">
+                <div class="check-badge"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="photo-grid-item">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" alt="Professional photo example 3" loading="lazy">
+                <div class="check-badge"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="photo-grid-item">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="Professional photo example 4" loading="lazy">
+                <div class="check-badge"><i class="fas fa-check"></i></div>
+            </div>
+        </div>
+
+        <div class="callout tip fade-in">
+            <p><i class="fas fa-palette callout-icon" style="color: var(--success);"></i> <strong>Баннер (подложка):</strong> LinkedIn также позволяет добавить фоновое изображение. Красивый баннер можно создать бесплатно в <a href="https://canva.com" target="_blank">Canva</a>, используя готовые шаблоны.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Name -->
+        <h3 class="fade-in"><i class="fas fa-id-card" style="color: var(--accent); margin-right: 0.5rem;"></i> Имя и фамилия</h3>
+        <p class="fade-in">Должны совпадать с тем, что указано в твоём резюме. Без псевдонимов и сокращений.</p>
+
+        <div class="divider"></div>
+
+        <!-- Headline -->
+        <h3 class="fade-in"><i class="fas fa-heading" style="color: var(--accent); margin-right: 0.5rem;"></i> Заголовок (Headline)</h3>
+
+        <div class="fade-in">
+            <p>Заголовок — это строка под твоим именем, первое, что видит рекрутер. У тебя есть <strong>120 символов</strong>, чтобы зацепить внимание.</p>
+        </div>
+
+        <p class="fade-in"><strong>Три принципа сильного заголовка:</strong></p>
+
+        <div class="cards-grid fade-in" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="card" style="border-top: 3px solid var(--accent);">
+                <div style="font-size: 1.5rem; color: var(--accent); margin-bottom: 0.5rem;">1</div>
+                <h4>Ключевые слова</h4>
+                <p>Укажи специализацию так, как её ищут рекрутеры: <em>Product Manager, Data Engineer, UX Researcher</em></p>
+            </div>
+            <div class="card" style="border-top: 3px solid var(--accent);">
+                <div style="font-size: 1.5rem; color: var(--accent); margin-bottom: 0.5rem;">2</div>
+                <h4>Ценность</h4>
+                <p>Не просто должность, а что ты умеешь: <em>Helping Teams Ship Products Faster</em></p>
+            </div>
+            <div class="card" style="border-top: 3px solid var(--accent);">
+                <div style="font-size: 1.5rem; color: var(--accent); margin-bottom: 0.5rem;">3</div>
+                <h4>Уникальность</h4>
+                <p>Что отличает тебя: <em>Bilingual PM with Cross-Cultural Team Experience</em></p>
+            </div>
+        </div>
+
+        <p class="fade-in"><strong>Примеры заголовков для опытных специалистов:</strong></p>
+        <div class="headline-examples fade-in">
+            <div class="headline-example"><i class="fas fa-user-tie"></i> Senior Project Manager | Delivering Complex IT Projects on Time & Budget</div>
+            <div class="headline-example"><i class="fas fa-chart-line"></i> Growth Marketing Lead | Scaling User Acquisition Through Data & Experimentation</div>
+            <div class="headline-example"><i class="fas fa-code"></i> Software Architect | Designing Distributed Systems for Enterprise Clients</div>
+            <div class="headline-example"><i class="fas fa-people-group"></i> People & Culture Manager | Building Teams That Perform and Stay</div>
+            <div class="headline-example"><i class="fas fa-pen-ruler"></i> Product Designer | Turning User Insights Into Intuitive Digital Experiences</div>
+        </div>
+
+        <p class="fade-in"><strong>Примеры для тех, кто начинает карьеру:</strong></p>
+        <div class="headline-examples fade-in">
+            <div class="headline-example"><i class="fas fa-graduation-cap"></i> Computer Science Student | Focused on Machine Learning & Data Engineering</div>
+            <div class="headline-example"><i class="fas fa-laptop-code"></i> Junior Frontend Developer | React, TypeScript, Passion for Clean UI</div>
+            <div class="headline-example"><i class="fas fa-briefcase"></i> Business Administration Graduate | Interested in Strategy & Operations</div>
+            <div class="headline-example"><i class="fas fa-palette"></i> Aspiring UX Designer | Research-Driven Approach to Digital Products</div>
+            <div class="headline-example"><i class="fas fa-bullhorn"></i> Marketing Intern | Content, Analytics & Social Media Enthusiast</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Current Position etc. -->
+        <h3 class="fade-in"><i class="fas fa-map-marker-alt" style="color: var(--accent); margin-right: 0.5rem;"></i> Текущая позиция, индустрия, университет, локация</h3>
+        <ul class="feature-list fade-in">
+            <li>Укажи актуальную должность и индустрию</li>
+            <li>Добавь название учебного заведения на английском</li>
+            <li>Укажи текущее местоположение</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <!-- About -->
+        <h3 class="fade-in"><i class="fas fa-align-left" style="color: var(--accent); margin-right: 0.5rem;"></i> Секция About (О себе)</h3>
+
+        <div class="fade-in">
+            <p>Это твоё профессиональное представление в свободной форме. Здесь ты можешь рассказать о себе больше, чем позволяет сухой список позиций.</p>
+        </div>
+
+        <p class="fade-in"><strong>Что включить:</strong></p>
+        <ul class="feature-list fade-in">
+            <li>Кто ты как специалист и чем занимаешься сейчас</li>
+            <li>Ключевой опыт и главные достижения</li>
+            <li>Твои сильные стороны и области экспертизы</li>
+            <li>Профессиональные цели — куда хочешь двигаться</li>
+            <li>Ключевые слова, по которым тебя могут искать</li>
+        </ul>
+
+        <p class="fade-in"><strong>Вопросы-подсказки для написания:</strong></p>
+        <div class="cards-grid fade-in" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem;">
+            <div style="background: var(--white); padding: 1rem 1.2rem; border-radius: 10px; box-shadow: var(--shadow-sm); font-size: 0.9rem; color: var(--text-medium);"><i class="fas fa-question-circle" style="color: var(--accent); margin-right: 0.4rem;"></i> Кто я как профессионал?</div>
+            <div style="background: var(--white); padding: 1rem 1.2rem; border-radius: 10px; box-shadow: var(--shadow-sm); font-size: 0.9rem; color: var(--text-medium);"><i class="fas fa-question-circle" style="color: var(--accent); margin-right: 0.4rem;"></i> Какой мой ключевой опыт?</div>
+            <div style="background: var(--white); padding: 1rem 1.2rem; border-radius: 10px; box-shadow: var(--shadow-sm); font-size: 0.9rem; color: var(--text-medium);"><i class="fas fa-question-circle" style="color: var(--accent); margin-right: 0.4rem;"></i> Чем я горжусь в карьере?</div>
+            <div style="background: var(--white); padding: 1rem 1.2rem; border-radius: 10px; box-shadow: var(--shadow-sm); font-size: 0.9rem; color: var(--text-medium);"><i class="fas fa-question-circle" style="color: var(--accent); margin-right: 0.4rem;"></i> Какие навыки я использую?</div>
+            <div style="background: var(--white); padding: 1rem 1.2rem; border-radius: 10px; box-shadow: var(--shadow-sm); font-size: 0.9rem; color: var(--text-medium);"><i class="fas fa-question-circle" style="color: var(--accent); margin-right: 0.4rem;"></i> Куда хочу двигаться?</div>
+            <div style="background: var(--white); padding: 1rem 1.2rem; border-radius: 10px; box-shadow: var(--shadow-sm); font-size: 0.9rem; color: var(--text-medium);"><i class="fas fa-question-circle" style="color: var(--accent); margin-right: 0.4rem;"></i> Какую ценность несу?</div>
+        </div>
+
+        <div class="example-box fade-in">
+            <div class="example-label"><i class="fas fa-file-alt"></i> Пример для опытного специалиста</div>
+            <p><em>"With over 8 years in product management, I specialize in building and scaling B2B SaaS products from zero to market fit. I've led cross-functional teams of up to 15 people, launched 3 products from scratch, and helped grow ARR from $0 to $2M at my previous company.</em></p>
+            <p><em>My core strengths lie in product strategy, user research, and data-informed decision-making. I thrive in fast-paced environments where ambiguity is the norm and customer impact is the north star.</em></p>
+            <p><em>Currently exploring opportunities in product leadership roles at companies solving meaningful problems in healthtech, edtech, or fintech."</em></p>
+        </div>
+
+        <div class="example-box fade-in">
+            <div class="example-label"><i class="fas fa-user-graduate"></i> Пример для студента / начинающего специалиста</div>
+            <p><em>"I'm a final-year Computer Science student at [University] with a strong interest in backend development and distributed systems. Through coursework and personal projects, I've built applications using Python, Go, and PostgreSQL, and gained hands-on experience with Docker and AWS.</em></p>
+            <p><em>During my internship at [Company], I contributed to migrating a monolithic service to microservices, reducing deployment time by 40%. I enjoy solving complex technical problems and learning new technologies quickly.</em></p>
+            <p><em>I'm looking for junior/mid-level engineering roles where I can grow alongside a strong team and contribute to building reliable, scalable systems."</em></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Experience -->
+        <h3 class="fade-in"><i class="fas fa-briefcase" style="color: var(--accent); margin-right: 0.5rem;"></i> Опыт работы (Experience)</h3>
+
+        <div class="section-image fade-in">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" alt="Job search and work" loading="lazy">
+        </div>
+
+        <div class="fade-in">
+            <p>Для каждой позиции укажи:</p>
+            <ul class="feature-list">
+                <li>Название компании (выбери из списка, чтобы отображался логотип)</li>
+                <li>Должность</li>
+                <li>Период работы</li>
+                <li>Описание обязанностей и достижений с использованием ключевых слов</li>
+            </ul>
+        </div>
+
+        <div class="callout fade-in">
+            <p><i class="fas fa-info-circle callout-icon" style="color: var(--accent);"></i> Если компании нет в базе LinkedIn — ты можешь сама <a href="https://www.linkedin.com/help/linkedin/answer/a546673/-?lang=ru" target="_blank">создать страницу компании</a>, чтобы отображался логотип.</p>
+        </div>
+
+        <div class="fade-in">
+            <p>Если у тебя было несколько ролей в одной компании — добавь каждую отдельно через &laquo;Добавить должность&raquo;.</p>
+        </div>
+
+        <div class="callout tip fade-in">
+            <p><i class="fas fa-lightbulb callout-icon" style="color: var(--success);"></i> <strong>Усиль профиль:</strong> прикрепи к позициям ссылки на проекты, статьи или презентации. Попроси коллег и руководителей оставить рекомендации к конкретным ролям.</p>
+        </div>
+
+        <div class="callout fade-in">
+            <p><i class="fas fa-book callout-icon" style="color: var(--accent);"></i> <strong>Для студентов:</strong> учебные и академические проекты тоже можно добавить в раздел Experience.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Skills -->
+        <h3 class="fade-in"><i class="fas fa-tools" style="color: var(--accent); margin-right: 0.5rem;"></i> Навыки (Skills)</h3>
+
+        <div class="fade-in">
+            <ol class="nice-ol">
+                <li>Указывай только те навыки, которыми <strong>реально владеешь</strong>. Раздутый список без реального опыта вредит, а не помогает.</li>
+                <li>Расположи навыки по приоритету — <strong>топ-3 навыка</strong> видны сразу, остальные скрыты. Используй кнопку Reorder для изменения порядка.</li>
+                <li>Используй <strong>конкретные, отраслевые термины</strong> вместо общих. Не <em>&laquo;Communication&raquo;</em>, а <em>&laquo;Stakeholder Communication&raquo;</em>. Не <em>&laquo;Project Management&raquo;</em>, а <em>&laquo;Agile Project Management&raquo;</em> или <em>&laquo;Scrum&raquo;</em>.</li>
+                <li>Регулярно <strong>обновляй список</strong> при освоении новых инструментов или смене направления.</li>
+                <li><strong>Подтверждай навыки (endorsements).</strong> Простой способ: попроси 5 коллег подтвердить твои скиллы, а ты — их. Взаимная выгода.</li>
+            </ol>
+        </div>
+
+        <p class="fade-in"><strong>Примеры навыков по ролям:</strong></p>
+
+        <div class="fade-in">
+            <div class="skill-role"><i class="fas fa-database" style="color: var(--accent); margin-right: 0.4rem;"></i> Data Analyst</div>
+            <div class="skills-tags">
+                <span class="skill-tag">SQL</span><span class="skill-tag">Python</span><span class="skill-tag">Tableau</span><span class="skill-tag">A/B Testing</span><span class="skill-tag">Statistical Analysis</span><span class="skill-tag">Data Modeling</span><span class="skill-tag">ETL</span>
+            </div>
+
+            <div class="skill-role"><i class="fas fa-rocket" style="color: var(--accent); margin-right: 0.4rem;"></i> Product Manager</div>
+            <div class="skills-tags">
+                <span class="skill-tag">Product Strategy</span><span class="skill-tag">User Research</span><span class="skill-tag">Roadmapping</span><span class="skill-tag">Stakeholder Management</span><span class="skill-tag">Jira</span><span class="skill-tag">SQL</span>
+            </div>
+
+            <div class="skill-role"><i class="fas fa-handshake" style="color: var(--accent); margin-right: 0.4rem;"></i> Sales Manager</div>
+            <div class="skills-tags">
+                <span class="skill-tag">B2B Sales</span><span class="skill-tag">CRM (Salesforce/HubSpot)</span><span class="skill-tag">Pipeline Management</span><span class="skill-tag">Negotiation</span><span class="skill-tag">Account Management</span>
+            </div>
+
+            <div class="skill-role"><i class="fas fa-calculator" style="color: var(--accent); margin-right: 0.4rem;"></i> Бухгалтер / Финансист</div>
+            <div class="skills-tags">
+                <span class="skill-tag">Financial Reporting</span><span class="skill-tag">Budgeting</span><span class="skill-tag">IFRS</span><span class="skill-tag">Tax Compliance</span><span class="skill-tag">SAP</span><span class="skill-tag">Excel (Advanced)</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Languages -->
+        <h3 class="fade-in"><i class="fas fa-language" style="color: var(--accent); margin-right: 0.5rem;"></i> Языки</h3>
+
+        <div class="fade-in">
+            <p>LinkedIn предлагает 5 уровней:</p>
+        </div>
+
+        <table class="styled-table fade-in">
+            <thead>
+                <tr>
+                    <th>Уровень</th>
+                    <th>Что означает</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Elementary</strong></td><td>Базовое понимание, простые фразы</td></tr>
+                <tr><td><strong>Limited Working</strong></td><td>Общение на базовом уровне, возможны ошибки</td></tr>
+                <tr><td><strong>Professional Working</strong></td><td>Уверенное общение на рабочие темы</td></tr>
+                <tr><td><strong>Full Professional</strong></td><td>Свободное владение в любом контексте</td></tr>
+                <tr><td><strong>Native / Bilingual</strong></td><td>Уровень носителя</td></tr>
+            </tbody>
+        </table>
+
+        <div class="fade-in">
+            <p>Указывай языки, которыми владеешь на уровне, достаточном для работы. Расположи от самого сильного к слабому. Если есть сертификаты (IELTS, TOEFL и т.д.) — добавь их в раздел &laquo;Достижения&raquo;.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Recommendations -->
+        <h3 class="fade-in"><i class="fas fa-comment-dots" style="color: var(--accent); margin-right: 0.5rem;"></i> Рекомендации (Recommendations)</h3>
+
+        <div class="fade-in">
+            <p>Проси рекомендации у людей, которые видели тебя в деле: руководители, коллеги, клиенты. Для студентов — преподаватели и партнёры по проектам.</p>
+        </div>
+
+        <div class="callout tip fade-in">
+            <p><i class="fas fa-lightbulb callout-icon" style="color: var(--success);"></i> Перед тем как попросить рекомендацию, подумай, какой аспект ты хочешь подсветить: лидерство, техническую экспертизу, умение работать в команде, результативность. Так человеку будет проще написать полезный отзыв.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Featured -->
+        <h3 class="fade-in"><i class="fas fa-star" style="color: var(--accent); margin-right: 0.5rem;"></i> Раздел Featured</h3>
+
+        <div class="fade-in">
+            <p>Featured — это витрина твоего профиля. Сюда можно прикрепить:</p>
+            <ul class="feature-list">
+                <li>Статьи и публикации</li>
+                <li>Презентации и документы</li>
+                <li>Видео</li>
+                <li>Ссылки на проекты или портфолио</li>
+            </ul>
+        </div>
+
+        <div class="callout tip fade-in">
+            <p><i class="fas fa-lightbulb callout-icon" style="color: var(--success);"></i> Отличный способ показать экспертизу не словами, а делом. Рекрутеры часто обращают внимание на этот раздел, потому что он даёт представление о качестве твоей работы.</p>
+        </div>
+
+        <div class="fade-in">
+            <p><strong>Как добавить:</strong></p>
+            <ol class="nice-ol">
+                <li>Зайди в профиль &rarr; Add Featured</li>
+                <li>Выбери тип контента</li>
+                <li>Загрузи или вставь ссылку</li>
+                <li>Добавь описание &rarr; Сохрани</li>
+            </ol>
+            <p>Можно добавить несколько элементов — комбинируй форматы для большего эффекта. <a href="https://www.linkedin.com/help/linkedin/answer/a550399" target="_blank">Подробный мануал <i class="fas fa-external-link-alt" style="font-size: 0.7rem;"></i></a></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Open to Work -->
+        <h3 class="fade-in"><i class="fas fa-door-open" style="color: var(--accent); margin-right: 0.5rem;"></i> Статус Open to Work</h3>
+
+        <div class="fade-in">
+            <p>Эта функция сигнализирует рекрутерам, что ты открыт к предложениям. Можно указать:</p>
+            <ul class="feature-list">
+                <li>Тип желаемой позиции</li>
+                <li>Предпочтительную локацию</li>
+                <li>Формат работы (офис / удалёнка / гибрид)</li>
+                <li>Ожидания по зарплате</li>
+            </ul>
+        </div>
+
+        <div class="callout warning fade-in">
+            <p><i class="fas fa-exclamation-triangle callout-icon" style="color: var(--warning);"></i> <strong>Важный нюанс:</strong> ты можешь настроить видимость этого статуса. В секции <em>Choose who sees you're open</em> есть два варианта:</p>
+            <p><strong>All LinkedIn members</strong> — видят все<br>
+            <strong>Recruiters only</strong> — видят только рекрутеры (твои коллеги и текущий работодатель не увидят)</p>
+        </div>
+
+        <div class="callout important fade-in">
+            <p><i class="fas fa-exclamation-circle callout-icon" style="color: #e53e3e;"></i> Закончив редактирование профиля, не забудь снова включить уведомления об изменениях для своей сети. <a href="https://www.linkedin.com/help/linkedin/answer/a529062" target="_blank">Инструкция <i class="fas fa-external-link-alt" style="font-size: 0.7rem;"></i></a></p>
+        </div>
+    </div>
+</section>
+
+<!-- Networking Section -->
+<section class="section" id="networking">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="label"><i class="fas fa-laptop-code"></i> Стратегия</span>
+            <h2>Как найти работу через нетворкинг</h2>
+            <p>Стратегия, которая работает: найди компанию, выйди на руководителя и напиши ему напрямую</p>
+        </div>
+
+        <div class="section-image fade-in">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800" alt="Networking and teamwork" loading="lazy">
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step fade-in">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>Исследование</h4>
+                <p>Составь список компаний, которые тебе интересны. Проверь, есть ли у них открытые вакансии.</p>
+                <ul class="feature-list">
+                    <li>Если вакансия есть — отлично, у тебя сильная позиция для обращения</li>
+                    <li>Если вакансии нет — не страшно. Многие позиции закрываются до публикации, через внутренние рекомендации</li>
+                </ul>
+                <p>Если пока нет конкретного списка — используй поиск вакансий на LinkedIn: отфильтруй по локации, индустрии и уровню. На основе найденных вакансий составь список целевых компаний.</p>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step fade-in">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>Найди нужного человека</h4>
+                <div class="callout tip" style="margin-top: 0.5rem;">
+                    <p><i class="fas fa-lightbulb callout-icon" style="color: var(--success);"></i> По моему опыту, эффективнее писать не HR-менеджеру, а потенциальному непосредственному руководителю. С такой стратегией конверсия заметно выше.</p>
+                </div>
+                <p>Ищи людей из своей функциональной области в целевой компании — тех, с кем ты мог бы работать в одной команде.</p>
+                <div class="callout warning">
+                    <p><i class="fas fa-exclamation-triangle callout-icon" style="color: var(--warning);"></i> Не пиши всем подряд в одной компании — это выглядит навязчиво. Выбери одного человека. Если не ответит — через некоторое время попробуй другого.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step fade-in">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>Напиши персональное сообщение</h4>
+                <p>Добавь человека в сеть и напиши ему. Сообщение должно быть:</p>
+                <ul class="feature-list">
+                    <li><strong>Персонализированным</strong> — покажи, что ты изучил компанию</li>
+                    <li><strong>Кратким</strong> — суть в 3-5 предложениях</li>
+                    <li><strong>С призывом к действию</strong> — предложи созвониться или попросить поделиться контактами HR</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="message-template fade-in">
+            <div class="message-label"><i class="fas fa-paper-plane"></i> Пример 1</div>
+            <div class="msg-body">
+                <p>Hi [Name],</p>
+                <p>I've been following [Company]'s work in [area] and I'm genuinely impressed by what your team has achieved. With my background in [your field] and [X] years of experience in [key skill], I believe I could bring real value to your team.</p>
+                <p>Would you be open to a brief conversation? I'd love to learn more about how [Company] approaches [specific topic] and explore whether there might be a fit. Happy to share my resume or any additional details.</p>
+                <p>Thanks for your time!<br>Best, [Your name]</p>
+            </div>
+        </div>
+
+        <div class="message-template fade-in">
+            <div class="message-label"><i class="fas fa-paper-plane"></i> Пример 2</div>
+            <div class="msg-body">
+                <p>Hello [Name],</p>
+                <p>I came across your profile while researching teams working on [topic/product]. Your team's approach to [specific thing] really resonated with me.</p>
+                <p>I'm a [your role] with experience in [key areas], and I'd be thrilled to explore any opportunities to contribute. Do you happen to know if your team is looking to grow, or could you point me to the right person to talk to?</p>
+                <p>Appreciate your time — happy to connect either way.<br>Best regards, [Your name]</p>
+            </div>
+        </div>
+
+        <div class="message-template fade-in">
+            <div class="message-label"><i class="fas fa-paper-plane"></i> Пример 3</div>
+            <div class="msg-body">
+                <p>Dear [Name],</p>
+                <p>I hope you're doing well. I noticed that [Company] is doing exciting work in [industry/area], and I wanted to reach out directly. My experience in [field] with a focus on [specialization] aligns closely with what your team is building.</p>
+                <p>I'd welcome the chance to have a quick chat about potential opportunities. I'm flexible on timing and happy to share my background in more detail.</p>
+                <p>Thank you for considering — looking forward to hearing from you.<br>Warm regards, [Your name]</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Advanced Tools Section -->
+<section class="section section-alt" id="tools">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="label"><i class="fas fa-rocket"></i> Уровень PRO</span>
+            <h2>Продвинутые инструменты: работай умнее</h2>
+            <p>Большинство кандидатов работают с LinkedIn вручную. Участники СБОРКИ используют инструменты, которые кратно ускоряют процесс</p>
+        </div>
+
+        <div class="fade-in">
+            <p>Стандартный подход — вручную искать вакансии по фильтрам, писать каждое сообщение с нуля, часами редактировать профиль. Это работает, но медленно. Мы в <strong>СБОРКЕ</strong> учим использовать современные инструменты, которые превращают поиск работы из рутины в систему.</p>
+        </div>
+
+        <div class="cards-grid fade-in" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            <div class="card" style="border-top: 3px solid #7c3aed;">
+                <div class="card-icon" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);"><i class="fas fa-robot"></i></div>
+                <h4>Claude AI</h4>
+                <p>AI-ассистент, который помогает <strong>писать тексты профиля</strong>, генерировать персонализированные сообщения рекрутерам и менеджерам, адаптировать резюме под конкретную вакансию и анализировать требования позиций для подбора ключевых слов. Вместо часа на одно сопроводительное письмо — 5 минут на качественный, персонализированный текст.</p>
+            </div>
+            <div class="card" style="border-top: 3px solid #0077B5;">
+                <div class="card-icon" style="background: linear-gradient(135deg, #0077B5, #00a0dc);"><i class="fab fa-linkedin"></i></div>
+                <h4>LinkedIn Helper</h4>
+                <p>Инструмент автоматизации, который позволяет <strong>массово отправлять персонализированные инвайты</strong>, автоматически посещать профили (повышая видимость), собирать базу контактов по заданным критериям и выстраивать цепочки сообщений. Один инструмент заменяет десятки часов ручной работы по нетворкингу.</p>
+            </div>
+            <div class="card" style="border-top: 3px solid #38a169;">
+                <div class="card-icon" style="background: linear-gradient(135deg, #38a169, #68d391);"><i class="fas fa-cogs"></i></div>
+                <h4>Системный подход</h4>
+                <p>В СБОРКЕ мы комбинируем инструменты в <strong>единую воронку</strong>: AI генерирует тексты → LinkedIn Helper автоматизирует рассылку → ты фокусируешься на живых разговорах с заинтересованными людьми. Это не спам — это умная персонализация в масштабе.</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 class="fade-in"><i class="fas fa-magic" style="color: #7c3aed; margin-right: 0.5rem;"></i> Как Claude AI помогает с LinkedIn</h3>
+
+        <div class="fade-in">
+            <ol class="nice-ol">
+                <li><strong>Оптимизация профиля:</strong> скорми Claude описание вакансии мечты и попроси переписать твой Headline и About с нужными ключевыми словами. AI учтёт алгоритмы LinkedIn и подберёт формулировки, которые цепляют.</li>
+                <li><strong>Генерация сообщений:</strong> вместо шаблонов — по-настоящему персонализированные тексты. Дай Claude профиль человека и компании, и получишь сообщение, которое звучит естественно и показывает, что ты разобрался в контексте.</li>
+                <li><strong>Анализ вакансий:</strong> загрузи описание позиции — Claude выделит ключевые требования, подскажет, какие навыки стоит подсветить, и поможет адаптировать резюме именно под эту роль.</li>
+                <li><strong>Подготовка к интервью:</strong> Claude может симулировать собеседование, задавать типичные вопросы для твоей позиции и давать обратную связь по ответам.</li>
+            </ol>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 class="fade-in"><i class="fab fa-linkedin" style="color: #0077B5; margin-right: 0.5rem;"></i> LinkedIn Helper: автоматизация нетворкинга</h3>
+
+        <div class="fade-in">
+            <ol class="nice-ol">
+                <li><strong>Автоинвайты с персонализацией:</strong> настрой фильтры (должность, компания, локация) и отправляй запросы на добавление с персональным сообщением. Вместо 20 инвайтов в день вручную — 100+ с персонализацией.</li>
+                <li><strong>Автопосещение профилей:</strong> LinkedIn уведомляет пользователей, кто смотрел их профиль. Автоматическое посещение целевых профилей — это мягкий способ привлечь внимание до отправки сообщения.</li>
+                <li><strong>Цепочки сообщений:</strong> настрой последовательность: инвайт → благодарность за принятие → основное сообщение через 2 дня → follow-up через неделю. Всё автоматически.</li>
+                <li><strong>Сбор данных:</strong> экспорт контактов, email-адресов, информации о компаниях — для построения собственной базы нетворкинга.</li>
+            </ol>
+        </div>
+
+        <div class="callout warning fade-in">
+            <p><i class="fas fa-exclamation-triangle callout-icon" style="color: var(--warning);"></i> <strong>Важно:</strong> автоматизация — это усилитель, а не замена живого общения. Используй инструменты для масштабирования, но когда человек отвечает — переходи в ручной режим и веди разговор лично. LinkedIn может ограничить аккаунт за агрессивную автоматизацию, поэтому соблюдай лимиты и делай паузы.</p>
+        </div>
+
+        <div class="callout tip fade-in">
+            <p><i class="fas fa-lightbulb callout-icon" style="color: var(--success);"></i> <strong>В СБОРКЕ</strong> мы подробно разбираем настройку каждого инструмента, безопасные лимиты, шаблоны промптов для Claude и сценарии автоматизации. Если хочешь освоить это на практике — присоединяйся к нашему карьерному клубу.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Conclusion -->
+<section class="section conclusion-section" id="conclusion">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="label" style="color: var(--accent-light);">Заключение</span>
+            <h2>Теперь у тебя есть полная картина</h2>
+        </div>
+
+        <div class="fade-in">
+            <p>Как устроен поиск кандидатов на LinkedIn, как оформить профиль, чтобы он работал на тебя, и как использовать нетворкинг для выхода на нужные компании.</p>
+            <p>Осталось применить — заполни профиль, начни расширять сеть и выходи на людей, которые могут открыть тебе дверь в нужную компанию.</p>
+            <p style="margin-top: 2rem;">Буду рада обратной связи!<br>Напиши мне в Telegram, расскажи, что было полезнее всего.</p>
+            <p>И обязательно делись результатами — мне важно видеть, что это работает!</p>
+
+            <a href="https://t.me/mliubov" target="_blank" class="tg-button">
+                <i class="fab fa-telegram-plane"></i> Написать в Telegram — @mliubov
+            </a>
+
+            <p style="margin-top: 2.5rem; color: rgba(255,255,255,0.7);">Успехов в достижении карьерных целей,</p>
+            <div class="author-sign">Liubov</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Liubov Merkulova. LinkedIn Career Guide.</p>
+</footer>
+
+<script>
+    // Progress bar
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+        const scrollTop = document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = (scrollTop / scrollHeight) * 100;
+        progressBar.style.width = progress + '%';
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 80) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+
+    // Close mobile nav on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+        });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
